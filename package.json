@@ -1,0 +1,16 @@
+{
+  "name": "szadoptpet",
+  "version": "1.0.0",
+  "description": "深圳宠物领养中心网站",
+  "main": "src/views/index.html",
+  "scripts": {
+    "start": "http-server . -p 8080 -c-1 --cors",
+    "dev": "http-server src -p 8080 -c-1 --cors"
+  },
+  "keywords": ["pet", "adoption", "shenzhen"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

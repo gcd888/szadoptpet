@@ -1,0 +1,33 @@
+$(function () {
+
+    var btns = $('.scrollFun .btn li');
+    var len=btns.length;
+    var moveUl = $('.scrollFun .move');
+    function eventFun() {
+
+        // btns.css({ 'opacity': '0.6', 'filter': 'alpha(opacity=60)' });
+        // $(this).css({ 'opacity': '1', 'filter': 'alpha(opacity=100)' });
+         $(this).addClass("current").siblings().removeClass('current')
+        moveUl.stop().animate({ 'margin-left': -btns.index($(this)) * 425 },400);
+    }
+
+    btns.mouseenter(eventFun);
+    var btnId = 0; 
+    var stopTimeId; 
+    
+    function timeOn() {
+        stopTimeId = setInterval(function () {
+            btnId++; 
+            if (btnId > len-1) btnId = 0; 
+            eventFun.call(btns.eq(btnId));
+        }, 3000);
+    }
+
+    timeOn(); //初始为开启
+
+    $('.scrollFun').hover(function () {
+        window.clearInterval(stopTimeId);    
+    }, function () {
+        timeOn();
+    });
+});

@@ -1,0 +1,22 @@
+/* 中间模块样式 - 对应middle.html */
+/* 待领养猫猫狗狗 */
+.idxPartTwo{padding-top: 25px}
+.idxPartTwo .title{border-bottom:1px solid #d4d0cd;}
+.idxPartTwo .title .fl{font-size:18px;color: #423834;float: left;}
+.idxPartTwo .title .fl em{margin-right: 6px;background: url(../img/pic/sprites.png) no-repeat;display: inline-block;vertical-align: middle;border-bottom:3px solid #665843;padding-bottom: 5px;position: relative;bottom: -2px;}
+.idxPartTwo .title .fl em.cat{background-position:-120px -7px;width: 37px;height: 37px;;}
+.idxPartTwo .title .fl em.dog{background-position:-174px -7px;width: 40px;height: 37px;}
+.idxPartTwo .title .more{font-size: 14px;color: #423834;float: right;position: relative;bottom: -18px;}
+.idxPartTwo .title .more a{text-decoration: none;color: #423834;}
+.idxPartTwo .title .more a:hover{text-decoration: none;color: #423834;}
+.idxPartTwo .list{padding-top: 15px;border-top: 1px solid #fbf6f1;}
+.idxPartTwo .list li{float: left;margin-left: 6px;width: 185px;padding: 5px;}
+.idxPartTwo .list li.first{margin-left: 1px;}
+.idxPartTwo .list li .pic,
+.idxPartTwo .list li .pic img{width: 185px;height: 130px;display: block;}
+.idxPartTwo .list li .txt{color: #423834;padding-top: 3px;}
+.idxPartTwo .list li .txt .name{font-size: 14px;height:20px;overflow: hidden;}
+.idxPartTwo .list li .txt .years{font-size: 12px;}
+.idxPartTwo .list li:hover{
+	background: #e0dbd6;
+}

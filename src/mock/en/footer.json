@@ -1,0 +1,40 @@
+{
+    "copyright": "Copyright:",
+    "organization": "Shenzhen Pet Adoption Home",
+    "working_hours": "Working Hours:",
+    "hours": "Monday to Sunday   9:00-12:00 AM   1:30-6:00 PM",
+    "contact": "Contact:",
+    "phones": [
+        {
+            "label": "Landline",
+            "number": "0755-86035169",
+            "description": "Landline: 0755-86035169"
+        },
+        {
+            "label": "Mr. Su",
+            "number": "13717112376",
+            "description": "Mr. Su: 137 1711 2376"
+        },
+        {
+            "label": "Mr. Wang",
+            "number": "13794497660",
+            "description": "Mr. Wang: 137 9449 7660"
+        }
+    ],
+    "addresses": [
+        {
+            "title": "Address1",
+            "detail": "B2 Floor, Ruixin Mall, Shahe Street, Nanshan District, Shenzhen, Miao Miao Adoption Cabin (next to Hongshuwan South Metro Exit E)"
+        },
+        {
+            "title": "Address2",
+            "detail": "Near Beijing Bank Houhai Branch, Exit A of Wansha Station, Shenzhen Metro Line 2 (Cat)"
+        },
+        {
+            "title": "Address3",
+            "detail": "7th Floor, Building 2, Baimenqian Industrial Zone, Dafen, Longgang District (Dog)"
+        }
+    ],
+    "qq_number": "26563144",
+    "icp": "粤ICP备17144833号-2"
+}

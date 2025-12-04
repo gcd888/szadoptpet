@@ -1,0 +1,67 @@
+{
+    "site": {
+        "title": "深圳宠物领养中心",
+        "keywords": "深圳宠物,领养宠物,深圳领养,领养猫,领养狗",
+        "description": "宠物领养之家是由私人创办的小范围的非营利性的组织, 目的是救助流浪猫狗,为其提供一个暂时的安身之处,关爱其生命,减少动物的无序繁殖,减少动物源疾病的传播,与人类和谐共处."
+    },
+    "header": {
+        "language": {
+            "cn": "中文",
+            "en": "English"
+        },
+        "search_placeholder": "请输入您要搜索的内容",
+        "nav": {
+            "home": "首页",
+            "about": "关于我们",
+            "pet_protection": "宠物保护",
+            "pet_adopter": "宠物与领养人",
+            "adoption": "领养宠物",
+            "adoption_process": "领养须知",
+            "tips": "小常识",
+            "foster": "寄养服务",
+            "donation": "捐助",
+            "contact": "联系我们",
+            "submenu": {
+                "about": [
+                    "简介",
+                    "目前状况",
+                    "发展历程",
+                    "最新消息",
+                    "招聘"
+                ],
+                "pet_adopter": [
+                    "图片",
+                    "故事"
+                ],
+                "adoption": [
+                    "待领养狗狗",
+                    "待领养猫猫",
+                    "已领养狗狗",
+                    "已领养猫猫"
+                ],
+                "foster": [
+                    "寄养条件",
+                    "寄养协议"
+                ]
+            }
+        }
+    },
+    "main": {
+        "latest_news": "最新消息",
+        "adoption_guide": "领养须知",
+        "cat_adoption": "待领养的猫猫",
+        "dog_adoption": "待领养的狗狗",
+        "cat_adopted": "已领养的猫猫",
+        "dog_adopted": "已领养的狗狗",
+        "tips": "小常识",
+        "about_us": "关于我们",
+        "more": "更多>",
+        "details": "详情>"
+    },
+    "footer": {
+        "copyright": "版权所有：",
+        "working_hours": "工作时间：",
+        "contact": "联系方式：",
+        "qq_group": "Q Q 群："
+    }
+}

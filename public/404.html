@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - 深圳宠物领养中心</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f9f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px 20px;
+        }
+
+        .error-image {
+            margin-bottom: 30px;
+        }
+
+        .error-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .error-title {
+            font-size: 80px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .error-subtitle {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .error-description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .search-box {
+            max-width: 400px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4CAF50;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .contact-info {
+            color: #666;
+        }
+
+        .contact-info a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="error-container">
+    <!-- 404 Illustration -->
+    <div class="error-image">
+        <img src="../src/img/pic/404.jpg"
+             alt="404页面 - 狗狗跑远了">
+    </div>
+
+    <!-- 404 Text -->
+    <div class="error-text">
+        <h1 class="error-title">404</h1>
+        <h2 class="error-subtitle">哎呀，页面跑丢了！</h2>
+        <p class="error-description">
+            看起来你要找的页面像一只调皮的小狗一样跑远了。别担心，我们可以帮你找到回家的路！
+        </p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="search-box">
+        <input type="text" id="errorSearch"
+               placeholder="请输入您要搜索的内容">
+        <button onclick="handleErrorSearch()">
+            <i class="fa fa-search" style="font-size: 18px;"></i>
+        </button>
+    </div>
+
+    <!-- Buttons -->
+    <div class="action-buttons">
+        <button class="btn-primary" onclick="goHome()">
+            <i class="fa fa-home" style="margin-right: 8px;"></i>返回首页
+        </button>
+        <button class="btn-secondary" onclick="showRandomPet()">
+            <i class="fa fa-random" style="margin-right: 8px;"></i>随机浏览宠物
+        </button>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <p>还是找不到你想要的？
+            <a href="http://www.szadoptpet.com/board">联系我们</a>，我们会帮你找到心仪的宠物！
+        </p>
+    </div>
+</div>
+
+<script>
+    // 返回首页功能
+    function goHome() {
+        window.location.href = '../src/views/index.html';
+    }
+
+    // 随机浏览宠物功能
+    function showRandomPet() {
+        // 在实际应用中，这里可以跳转到随机宠物页面
+        // 目前暂时跳转到猫狗列表页
+        const useEnglish = window.location.href.includes('lang=en');
+        const langParam = useEnglish ? '?lang=en' : '';
+        const randomNum = Math.floor(Math.random() * 2);
+
+        if (randomNum === 0) {
+            // 跳转到待领养狗狗页面
+            window.location.href = 'http://www.szadoptpet.com/product/1-1-0-2-0-0' + langParam;
+        } else {
+            // 跳转到待领养猫猫页面
+            window.location.href = 'http://www.szadoptpet.com/product/1-1-0-1-0-0' + langParam;
+        }
+    }
+
+    // 搜索功能
+    function handleErrorSearch() {
+        const searchTerm = document.getElementById('errorSearch').value.trim();
+        if (searchTerm) {
+            // 跳转到搜索页面
+            window.location.href = 'http://www.szadoptpet.com/search?s=' + encodeURIComponent(searchTerm);
+        }
+    }
+
+    // 回车键搜索
+    document.getElementById('errorSearch').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            handleErrorSearch();
+        }
+    });
+</script>
+</body>
+</html>

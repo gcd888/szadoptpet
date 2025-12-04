@@ -1,0 +1,67 @@
+{
+    "site": {
+        "title": "ShenZhen Pet Adoption Center",
+        "keywords": "Shenzhen pet, pet adoption, Shenzhen adoption, adopt cat, adopt dog",
+        "description": "Pet Adoption Home is a small-scale non-profit organization privately established to rescue stray cats and dogs, provide them with temporary shelter, care for their lives, reduce uncontrolled animal reproduction, reduce the spread of animal-borne diseases, and coexist harmoniously with humans."
+    },
+    "header": {
+        "language": {
+            "cn": "中文",
+            "en": "English"
+        },
+        "search_placeholder": "search",
+        "nav": {
+            "home": "Home",
+            "about": "About Us",
+            "pet_protection": "Pet Protection",
+            "pet_adopter": "Pet with Adopter",
+            "adoption": "Adoption",
+            "adoption_process": "Adoption Process",
+            "tips": "A Little Sense",
+            "foster": "Foster Service",
+            "donation": "Donate",
+            "contact": "Contact Us",
+            "submenu": {
+                "about": [
+                    "Brief",
+                    "History",
+                    "Our Work",
+                    "Latest News",
+                    "Volunteers"
+                ],
+                "pet_adopter": [
+                    "Pictures",
+                    "Stories"
+                ],
+                "adoption": [
+                    "Dog Adoption",
+                    "Cat Adoption",
+                    "Dog Adopted",
+                    "Cat Adopted"
+                ],
+                "foster": [
+                    "Foster Service",
+                    "Service Agreement"
+                ]
+            }
+        }
+    },
+    "main": {
+        "latest_news": "Latest News",
+        "adoption_guide": "Adoption Process",
+        "cat_adoption": "Cat Adoption",
+        "dog_adoption": "Dog Adoption",
+        "cat_adopted": "Cat Adopted",
+        "dog_adopted": "Dog Adopted",
+        "tips": "A Little Sense",
+        "about_us": "About Us",
+        "more": "More>",
+        "details": "Details"
+    },
+    "footer": {
+        "copyright": "Copyright:",
+        "working_hours": "Working Hours:",
+        "contact": "Contact:",
+        "qq_group": "Q Q Group:"
+    }
+}

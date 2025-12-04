@@ -1,0 +1,55 @@
+/* 页脚样式 - 从base.css中拆分 */
+.footer{margin-top: 55px;padding: 30px 0;color: #d1b3a6;font-size: 12px;background: #37302d;}
+.footer .rows{padding-bottom: 20px;}
+.footer .leftName{color: #7e6e68;float: left;width: 80px;}
+.footer .rightCnt{overflow: hidden;line-height: 23px;width: 750px;}
+
+/* 确保所有内容文字样式与版权所有一致 */
+.footer .rightCnt span {
+    color: #d1b3a6;
+    font-size: 12px;
+}
+
+/* 地址行间距调整 - 与doc参考文件一致 */
+.footer #footer-addresses .rows {
+    padding-bottom: 20px;
+}
+
+/* QQ群标题字符间距调整 */
+.footer .qq-group {
+    letter-spacing: 2px;
+}
+
+/* 联系方式并排显示样式 */
+.footer #footer-contact span {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* 地址行间距调整 - 地址之间行间距调小，因为是一个整体 */
+.footer #footer-addresses .rows {
+    padding-bottom: 8px;
+}
+
+/* 最后一个地址和QQ群之间的行间距 - 参考版权所有和工作时间的行间距 */
+.footer #footer-addresses .rows:last-child {
+    padding-bottom: 20px;
+}
+
+/* ICP备案居中显示，使用参考文件中的wheat颜色 */
+.footer .center-align {
+    text-align: center;
+    color: wheat;
+    font-size: 12px;
+    padding-top: 10px;
+}
+
+.footer .center-align a {
+    color: wheat;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer .center-align a:hover {
+    text-decoration: underline;
+}
