@@ -28,10 +28,10 @@ class UpModule {
             const response = await fetch('../views/up.html');
             const html = await response.text();
             document.getElementById('up-container').innerHTML = html;
-            
+
             await this.loadData();
             this.initCarousel();
-            
+
             // 监听国际化变化，重新初始化轮播图事件
             if (window.i18n) {
                 // 在国际化应用翻译后重新绑定事件
@@ -60,7 +60,7 @@ class UpModule {
      */
     async loadData() {
         const lang = window.i18n?.getCurrentLang() || 'cn';
-        
+
         try {
             // 加载猫狗数据用于轮播
             const [catResponse, dogResponse, newsResponse, noticeResponse] = await Promise.all([
@@ -82,11 +82,11 @@ class UpModule {
             // 轮播图：按isshow为true且按createDate倒序显示前2只猫和2只狗
             const availableCats = cats.filter(cat => cat.isshow && (cat.status === '待领养' || cat.status === 'For Adoption'));
             const availableDogs = dogs.filter(dog => dog.isshow && (dog.status === '待领养' || dog.status === 'For Adoption'));
-            
+
             // 按createDate倒序排序
             const sortedCats = this.sortByCreateDateDesc(availableCats);
             const sortedDogs = this.sortByCreateDateDesc(availableDogs);
-            
+
             this.carouselData = [
                 ...sortedCats.slice(0, 2),
                 ...sortedDogs.slice(0, 2)
@@ -109,7 +109,7 @@ class UpModule {
     renderCarousel() {
         const moveContainer = document.getElementById('carousel-move');
         const btnContainer = document.getElementById('carousel-btn');
-        
+
         if (!moveContainer || !btnContainer) return;
 
         // 生成轮播内容
@@ -141,20 +141,20 @@ class UpModule {
 
             // 直接为每个按钮绑定事件
             newBtnContainer.querySelectorAll('li').forEach((btn, index) => {
-                btn.addEventListener('click', (e) => {
+                // 鼠标悬停时切换到对应图片
+                btn.addEventListener('mouseenter', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    console.log('按钮被点击:', index);
+                    console.log('鼠标悬停在按钮:', index);
                     this.goToSlide(index);
+                    // 当前选中的按钮保持高亮
+                    e.target.style.opacity = '1';
                 });
 
-                btn.addEventListener('mouseenter', () => {
-                    btn.style.opacity = '1';
-                });
-
-                btn.addEventListener('mouseleave', () => {
+                // 鼠标离开其他按钮时恢复透明度
+                btn.addEventListener('mouseleave', (e) => {
                     if (index !== this.currentSlide) {
-                        btn.style.opacity = '0.6';
+                        e.target.style.opacity = '0.6';
                     }
                 });
             });
@@ -180,7 +180,7 @@ class UpModule {
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/2.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
-            
+
             // 如果内容已经被截取（包含省略号），则添加链接
             if (truncatedContent.endsWith('...')) {
                 const textWithoutEllipsis = truncatedContent.slice(0, -3);
@@ -210,7 +210,7 @@ class UpModule {
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/3.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
-            
+
             // 如果内容已经被截取（包含省略号），则添加链接
             if (truncatedContent.endsWith('...')) {
                 const textWithoutEllipsis = truncatedContent.slice(0, -3);
@@ -235,12 +235,25 @@ class UpModule {
         // 延迟初始化，确保DOM完全渲染完成
         setTimeout(() => {
             this.startAutoPlay();
-            
+
             // 鼠标悬停时停止自动播放
             const carousel = document.querySelector('.scrollFun');
             if (carousel) {
-                carousel.addEventListener('mouseenter', () => this.stopAutoPlay());
-                carousel.addEventListener('mouseleave', () => this.startAutoPlay());
+                // 鼠标进入整个轮播区域时暂停自动播放
+                carousel.addEventListener('mouseenter', () => {
+                    this.stopAutoPlay();
+                    // 立即更新当前幻灯片的位置
+                    const moveContainer = document.getElementById('carousel-move');
+                    if (moveContainer) {
+                        const offset = -this.currentSlide * 425;
+                        moveContainer.style.marginLeft = `${offset}px`;
+                    }
+                });
+
+                // 鼠标离开整个轮播区域时恢复自动播放
+                carousel.addEventListener('mouseleave', () => {
+                    this.startAutoPlay();
+                });
             }
         }, 100);
     }
@@ -299,7 +312,7 @@ class UpModule {
     goToSlide(index) {
         const moveContainer = document.getElementById('carousel-move');
         const buttons = document.querySelectorAll('#carousel-btn li');
-        
+
         if (!moveContainer || buttons.length === 0) {
             console.warn('轮播图元素未找到:', { moveContainer: !!moveContainer, buttonCount: buttons.length });
             return;
@@ -352,11 +365,11 @@ class UpModule {
             // 如果没有createDate字段，将其排在最后
             if (!a.createDate) return 1;
             if (!b.createDate) return -1;
-            
+
             // 将字符串日期转换为Date对象进行比较
             const dateA = new Date(a.createDate);
             const dateB = new Date(b.createDate);
-            
+
             return dateB - dateA; // 倒序：最新的在前
         });
     }
@@ -376,7 +389,7 @@ class UpModule {
             more_url: "#"
         };
         this.carouselData = [];
-        
+
         this.renderCarousel();
         this.renderNews();
         this.renderNotice();

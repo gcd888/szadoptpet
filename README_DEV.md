@@ -50,7 +50,7 @@ szadoptpet/
 
 ## 运行方法
 
-### 方法1：使用Node.js (推荐)
+### 使用Node.js
 
 1. 安装Node.js (如果尚未安装)
 2. 在项目根目录运行：
@@ -60,21 +60,7 @@ szadoptpet/
    ```
 3. 打开浏览器访问：http://localhost:8080/src/views/index.html
 
-### 方法2：使用Python
 
-1. 在项目根目录运行：
-   ```bash
-   # Python 3
-   python -m http.server 8080
-   
-   # Python 2
-   python -m SimpleHTTPServer 8080
-   ```
-2. 打开浏览器访问：http://localhost:8080/src/views/index.html
-
-### 方法3：直接打开文件
-
-直接在浏览器中打开 `src/views/index.html` 文件（可能存在跨域问题）
 
 ## 数据说明
 
