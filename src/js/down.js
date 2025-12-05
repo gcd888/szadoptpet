@@ -25,7 +25,7 @@ class DownModule {
             const response = await fetch('../views/down.html');
             const html = await response.text();
             document.getElementById('down-container').innerHTML = html;
-            
+
             await this.loadData();
         } catch (error) {
             console.error('加载下部模块失败:', error);
@@ -38,7 +38,7 @@ class DownModule {
      */
     async loadData() {
         const lang = window.i18n?.getCurrentLang() || 'cn';
-        
+
         try {
             const [tipsResponse, aboutResponse] = await Promise.all([
                 fetch(`../mock/${lang}/tips.json`),
@@ -74,7 +74,7 @@ class DownModule {
             content: "正在加载关于我们...",
             more_url: "#"
         };
-        
+
         this.renderTips();
         this.renderAbout();
     }
@@ -92,16 +92,15 @@ class DownModule {
         // 延迟执行以确保DOM渲染完成
         setTimeout(() => {
             const moreText = getMoreText('more');
-            const truncatedContent = truncateTextByHeight(this.tipsData.content, tipsContent, moreText);
+            const truncatedContent = truncateTextByElement(this.tipsData.content, tipsContent, moreText);
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/4.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
-            
-            // 如果内容已经被截取（包含省略号），则添加链接
+
+            // 如果内容已经被截取（包含省略号），则在省略号后添加链接
             if (truncatedContent.endsWith('...')) {
-                const textWithoutEllipsis = truncatedContent.slice(0, -3);
                 tipsContent.innerHTML = `
-                    ${textWithoutEllipsis.replace(/\n/g, '<br>')}
+                    ${truncatedContent.replace(/\n/g, '<br>')}
                     <a href="${url}" target="_blank">${moreText}</a>
                 `;
             } else {
@@ -122,16 +121,15 @@ class DownModule {
         // 延迟执行以确保DOM渲染完成
         setTimeout(() => {
             const moreText = getMoreText('details');
-            const truncatedContent = truncateTextByHeight(this.aboutData.content, aboutContent, moreText);
+            const truncatedContent = truncateTextByElement(this.aboutData.content, aboutContent, moreText);
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/5.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
-            
-            // 如果内容已经被截取（包含省略号），则添加链接
+
+            // 如果内容已经被截取（包含省略号），则在省略号后添加链接
             if (truncatedContent.endsWith('...')) {
-                const textWithoutEllipsis = truncatedContent.slice(0, -3);
                 aboutContent.innerHTML = `
-                    ${textWithoutEllipsis.replace(/\n/g, '<br>')}
+                    ${truncatedContent.replace(/\n/g, '<br>')}
                     <a href="${url}" target="_blank">${moreText}</a>
                 `;
             } else {

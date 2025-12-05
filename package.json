@@ -8,7 +8,7 @@
     "dev": "http-server src -p 8080 -c-1 --cors"
   },
   "keywords": ["pet", "adoption", "shenzhen"],
-  "author": "",
+  "author": "GuanChengdong",
   "license": "ISC",
   "devDependencies": {
     "http-server": "^14.1.1"

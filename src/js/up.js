@@ -129,7 +129,7 @@ class UpModule {
             <li class="${index === 0 ? 'current' : ''}" data-index="${index}"></li>
         `).join('');
 
- // 延迟绑定事件，确保DOM完全更新
+        // 延迟绑定事件，确保DOM完全更新
         setTimeout(() => {
             // 重新获取按钮容器，防止国际化系统重新渲染
             const currentBtnContainer = document.getElementById('carousel-btn');
@@ -176,16 +176,15 @@ class UpModule {
         // 延迟执行以确保DOM渲染完成
         setTimeout(() => {
             const moreText = getMoreText('more');
-            const truncatedContent = truncateTextByHeight(this.newsData.content, newsContent, moreText);
+            const truncatedContent = truncateTextByElement(this.newsData.content, newsContent, moreText);
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/2.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
 
-            // 如果内容已经被截取（包含省略号），则添加链接
+            // 如果内容已经被截取（包含省略号），则在省略号后添加链接
             if (truncatedContent.endsWith('...')) {
-                const textWithoutEllipsis = truncatedContent.slice(0, -3);
                 newsContent.innerHTML = `
-                    ${textWithoutEllipsis}
+                    ${truncatedContent}
                     <a href="${url}" target="_blank">${moreText}</a>
                 `;
             } else {
@@ -206,16 +205,15 @@ class UpModule {
         // 延迟执行以确保DOM渲染完成
         setTimeout(() => {
             const moreText = getMoreText('more');
-            const truncatedContent = truncateTextByHeight(this.noticeData.content, noticeContent, moreText);
+            const truncatedContent = truncateTextByElement(this.noticeData.content, noticeContent, moreText);
             const lang = window.i18n?.getCurrentLang() || 'cn';
             const baseUrl = 'http://www.szadoptpet.com/list/3.html';
             const url = lang === 'en' ? `${baseUrl}?lang=en` : baseUrl;
 
-            // 如果内容已经被截取（包含省略号），则添加链接
+            // 如果内容已经被截取（包含省略号），则在省略号后添加链接
             if (truncatedContent.endsWith('...')) {
-                const textWithoutEllipsis = truncatedContent.slice(0, -3);
                 noticeContent.innerHTML = `
-                    ${textWithoutEllipsis}
+                    ${truncatedContent}
                     <a href="${url}" target="_blank">${moreText}</a>
                 `;
             } else {
@@ -318,7 +316,6 @@ class UpModule {
             return;
         }
 
-        console.log('切换到轮播图:', index);
         this.currentSlide = index;
         const offset = -index * 425;
         moveContainer.style.marginLeft = `${offset}px`;
