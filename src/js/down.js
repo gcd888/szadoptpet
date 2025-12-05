@@ -1,7 +1,7 @@
 // 小常识和关于我们模块
 class DownModule {
     /**
-     * 构造函数，初始化下部模块
+     * 构造函数，初始化down模块
      */
     constructor() {
         this.tipsData = null;
@@ -11,13 +11,13 @@ class DownModule {
             try {
                 await this.init();
             } catch (error) {
-                console.error('下部模块初始化失败:', error);
+                console.error('down模块初始化失败:', error);
             }
         })();
     }
 
     /**
-     * 初始化下部模块
+     * 初始化down模块
      * 加载HTML模板和数据内容
      */
     async init() {
@@ -28,7 +28,7 @@ class DownModule {
 
             await this.loadData();
         } catch (error) {
-            console.error('加载下部模块失败:', error);
+            console.error('加载down模块失败:', error);
         }
     }
 

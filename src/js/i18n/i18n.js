@@ -41,7 +41,7 @@ class I18n {
         try {
             const cnResponse = await fetch('../i18n/lang_cn.json');
             const enResponse = await fetch('../i18n/lang_en.json');
-            
+
             this.translations = {
                 cn: await cnResponse.json(),
                 en: await enResponse.json()
@@ -59,11 +59,11 @@ class I18n {
     t(key) {
         const keys = key.split('.');
         let value = this.translations[this.currentLang];
-        
+
         for (const k of keys) {
             value = value?.[k];
         }
-        
+
         return value || key;
     }
 
@@ -76,7 +76,7 @@ class I18n {
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             const translation = this.t(key);
-            
+
             if (element.tagName === 'INPUT' && element.type === 'text') {
                 element.placeholder = translation;
             } else if (element.tagName === 'META') {
@@ -86,7 +86,7 @@ class I18n {
                 const emElement = element.querySelector('em');
                 if (emElement) {
                     // 清除所有文本节点，保留em元素
-                    const textNodes = Array.from(element.childNodes).filter(node => 
+                    const textNodes = Array.from(element.childNodes).filter(node =>
                         node.nodeType === Node.TEXT_NODE
                     );
                     textNodes.forEach(node => node.remove());
@@ -123,12 +123,12 @@ class I18n {
     setLanguage(lang) {
         this.currentLang = lang;
         localStorage.setItem('language', lang);
-        
+
         // 延迟应用翻译，确保DOM已更新
         setTimeout(() => {
             this.applyTranslations();
         }, 50);
-        
+
         // 重新加载数据
         this.reloadData();
     }
@@ -232,10 +232,10 @@ class I18n {
         if (window.footerModule) {
             await window.footerModule.loadData();
         }
-        
-        // 确保头部模块也重新应用翻译
+
+        // 确保header模块也重新应用翻译
         if (window.headerModule) {
-            // 等待头部模块加载完成后再应用翻译
+            // 等待header模块加载完成后再应用翻译
             setTimeout(() => {
                 this.applyTranslations();
             }, 200);

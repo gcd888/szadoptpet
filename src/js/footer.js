@@ -1,7 +1,7 @@
-// 页脚模块
+// footer模块
 class FooterModule {
     /**
-     * 构造函数，初始化页脚模块
+     * 构造函数，初始化footer模块
      */
     constructor() {
         this.footerData = null;
@@ -10,13 +10,13 @@ class FooterModule {
             try {
                 await this.init();
             } catch (error) {
-                console.error('页脚模块初始化失败:', error);
+                console.error('footer模块初始化失败:', error);
             }
         })();
     }
 
     /**
-     * 初始化页脚模块
+     * 初始化footer模块
      * 加载HTML模板和页脚数据
      */
     async init() {
@@ -24,10 +24,10 @@ class FooterModule {
             const response = await fetch('../views/footer.html');
             const html = await response.text();
             document.getElementById('footer-container').innerHTML = html;
-            
+
             await this.loadData();
         } catch (error) {
-            console.error('加载页脚模块失败:', error);
+            console.error('加载footer模块失败:', error);
         }
     }
 
@@ -37,14 +37,14 @@ class FooterModule {
      */
     async loadData() {
         const lang = window.i18n?.getCurrentLang() || 'cn';
-        
+
         try {
             const response = await fetch(`../mock/${lang}/footer.json`);
-            
+
             if (!response.ok) {
                 throw new Error('获取页脚数据失败');
             }
-            
+
             this.footerData = await response.json();
 
             this.renderFooter();
@@ -78,7 +78,7 @@ class FooterModule {
             qq_number: "26563144",
             icp: "粤ICP备17144833号-2"
         };
-        
+
         this.renderFooter();
     }
 
@@ -91,19 +91,19 @@ class FooterModule {
 
         // 渲染版权所有
         this.renderCopyright();
-        
+
         // 渲染工作时间
         this.renderHours();
-        
+
         // 渲染联系方式
         this.renderContact();
-        
+
         // 渲染地址信息
         this.renderAddresses();
-        
+
         // 渲染QQ群
         this.renderQQ();
-        
+
         // 渲染ICP备案
         this.renderICP();
     }
@@ -135,7 +135,7 @@ class FooterModule {
         const contactElement = document.getElementById('footer-contact');
         if (contactElement && this.footerData.phones) {
             // 将联系方式并排显示，用空格分隔
-            const contactHTML = this.footerData.phones.map(phone => 
+            const contactHTML = this.footerData.phones.map(phone =>
                 `<span>${phone.description}</span>`
             ).join(' &nbsp;&nbsp; ');
             contactElement.innerHTML = contactHTML;

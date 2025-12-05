@@ -1,7 +1,7 @@
 // 待领养和已领养宠物模块
 class MiddleModule {
     /**
-     * 构造函数，初始化中部模块
+     * 构造函数，初始化middle模块
      */
     constructor() {
         this.catsData = [];
@@ -11,13 +11,13 @@ class MiddleModule {
             try {
                 await this.init();
             } catch (error) {
-                console.error('中部模块初始化失败:', error);
+                console.error('middle模块初始化失败:', error);
             }
         })();
     }
 
     /**
-     * 初始化中部模块
+     * 初始化middle模块
      * 加载HTML模板和宠物数据
      */
     async init() {
@@ -25,10 +25,10 @@ class MiddleModule {
             const response = await fetch('../views/middle.html');
             const html = await response.text();
             document.getElementById('middle-container').innerHTML = html;
-            
+
             await this.loadData();
         } catch (error) {
-            console.error('加载中部模块失败:', error);
+            console.error('加载middle模块失败:', error);
         }
     }
 
@@ -38,7 +38,7 @@ class MiddleModule {
      */
     async loadData() {
         const lang = window.i18n?.getCurrentLang() || 'cn';
-        
+
         try {
             const [catResponse, dogResponse] = await Promise.all([
                 fetch(`../mock/${lang}/cat.json`),
@@ -69,11 +69,11 @@ class MiddleModule {
             // 如果没有createDate字段，将其排在最后
             if (!a.createDate) return 1;
             if (!b.createDate) return -1;
-            
+
             // 将字符串日期转换为Date对象进行比较
             const dateA = new Date(a.createDate);
             const dateB = new Date(b.createDate);
-            
+
             return dateB - dateA; // 倒序：最新的在前
         });
     }
@@ -152,7 +152,7 @@ class MiddleModule {
         const container = document.getElementById(containerId);
         if (!container) return;
 
-        const genderText = window.i18n?.getCurrentLang() === 'en' 
+        const genderText = window.i18n?.getCurrentLang() === 'en'
             ? { '公': 'Male', '母': 'Female' }
             : { '公': '公', '母': '母' };
 

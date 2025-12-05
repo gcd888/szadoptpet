@@ -1,7 +1,7 @@
-// 头部模块
+// header模块
 class HeaderModule {
     /**
-     * 构造函数，初始化头部模块
+     * 构造函数，初始化header模块
      */
     constructor() {
         this.loaded = false;
@@ -16,21 +16,21 @@ class HeaderModule {
     }
 
     /**
-     * 初始化头部模块
+     * 初始化header模块
      * 加载头部HTML模板并设置国际化事件
      */
     async init() {
         try {
-            console.log('开始加载头部模块...');
+            console.log('开始加载header模块...');
             const response = await fetch('../views/header.html');
             const headerHtml = await response.text();
-            
+
             const container = document.getElementById('header-container');
             if (container) {
                 container.innerHTML = headerHtml;
                 console.log('头部HTML已插入');
                 this.loaded = true;
-                
+
                 // 等待国际化加载完成后再设置事件
                 if (window.i18n) {
                     // 等待国际化完全初始化
@@ -45,10 +45,10 @@ class HeaderModule {
                 console.error('header-container 元素未找到');
             }
         } catch (error) {
-            console.error('加载头部模块失败:', error);
+            console.error('加载header模块失败:', error);
         }
     }
 }
 
-// 初始化头部模块
+// 初始化header模块
 window.headerModule = new HeaderModule();

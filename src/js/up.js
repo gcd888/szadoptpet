@@ -1,7 +1,7 @@
 // 轮播图、最新消息、领养须知模块
 class UpModule {
     /**
-     * 构造函数，初始化上部模块
+     * 构造函数，初始化up模块
      */
     constructor() {
         this.carouselData = [];
@@ -14,13 +14,13 @@ class UpModule {
             try {
                 await this.init();
             } catch (error) {
-                console.error('上部模块初始化失败:', error);
+                console.error('up模块初始化失败:', error);
             }
         })();
     }
 
     /**
-     * 初始化上部模块
+     * 初始化up模块
      * 加载HTML模板、数据并初始化轮播功能
      */
     async init() {
@@ -50,7 +50,7 @@ class UpModule {
                 });
             }
         } catch (error) {
-            console.error('加载上部模块失败:', error);
+            console.error('加载up模块失败:', error);
         }
     }
 
